@@ -6,7 +6,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RegistrationApprovalController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('template');
 })->name('home');
 
 Route::middleware('guest')->group(function () {
