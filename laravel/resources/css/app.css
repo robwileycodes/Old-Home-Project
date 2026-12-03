@@ -56,14 +56,18 @@ header img {
     align-items: center;
     gap: 12px;
     list-style-type: none;
+}
+
+.logged-in-link button:hover, .logged-out-links ul li a:hover {
     cursor: pointer;
+    text-decoration: underline;
 }
 
 nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 50px;
+    padding: 40px 50px;
     color: #fff;
     background-color: #002997;
 }
@@ -78,6 +82,11 @@ nav > ul {
 
 nav a {
     color: #fff;
+    font-size: 1.1em;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 nav li {
@@ -90,6 +99,40 @@ main {
     margin: 40px 20px;
 }
 
+/* home page */
+.welcome-heading {
+    font-weight: bold;
+    text-align: center;
+    font-size: 3em;
+}
+
+.welcome-functions {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 150px 0 200px 0;
+}
+
+.welcome-functions a {
+    display: inline-block;
+    padding: 3.75rem 5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    text-decoration: underline;
+    text-align: center;
+    color: #002997;
+    font-size: 2em;
+    transition-duration: 0.25s ease;
+}
+
+.welcome-functions a:hover {
+    background-color: #f8fafc;
+    border-color: #002997;
+    color: #001f73;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    transition-duration: 0.25s ease;
+}
 
 /* register form */
 .register-heading {
@@ -397,5 +440,11 @@ footer {
     background-color: #002997;
     text-align: center;
     color: #fff;
-    padding: 20px;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    margin-bottom: 16px;
+    font-weight: bold;
+    font-size: 1.5em;
 }
