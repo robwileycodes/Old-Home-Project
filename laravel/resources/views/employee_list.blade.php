@@ -12,7 +12,7 @@
     <button type="submit">Search</button>
 </form>
 
-<table border="1">
+<table>
     <tr>
         <th>ID</th>
         <th>Employee ID</th>
