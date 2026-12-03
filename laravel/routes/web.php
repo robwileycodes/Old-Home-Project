@@ -10,13 +10,19 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+
     Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+
 });
 
 Route::middleware('auth')->group(function () {
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/roster', function () {
@@ -29,14 +35,28 @@ Route::middleware('auth')->group(function () {
     // Registration approval routes
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
         ->name('registration-approval.index');
+
     Route::post('/registration-approval/{user}/approve', [RegistrationApprovalController::class, 'approve'])
         ->name('registration-approval.approve');
+
     Route::post('/registration-approval/{user}/reject', [RegistrationApprovalController::class, 'reject'])
         ->name('registration-approval.reject');
 
-    // Role home placeholders so login redirects don't 404
-    Route::get('/doctor/home', fn () => 'Doctor Home placeholder')->name('doctor.home');
-    Route::get('/caregiver/home', fn () => 'Caregiver Home placeholder')->name('caregiver.home');
-    Route::get('/patient/home', fn () => 'Patient Home placeholder')->name('patient.home');
-    Route::get('/family/home', fn () => 'Family Home placeholder')->name('family.home');
+    // Temporary role home pages
+    Route::get('/doctor/home', function () {
+        return view('template');
+    })->name('doctor.home');
+
+    Route::get('/caregiver/home', function () {
+        return view('template');
+    })->name('caregiver.home');
+
+    Route::get('/patient/home', function () {
+        return view('template');
+    })->name('patient.home');
+
+    Route::get('/family/home', function () {
+        return view('template');
+    })->name('family.home');
+
 });
