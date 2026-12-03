@@ -1,4 +1,4 @@
-<?php
+ <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -31,7 +31,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
-
+  
     // Registration approval routes
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
         ->name('registration-approval.index');
