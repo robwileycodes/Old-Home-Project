@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-
-public function showRegister()
+    public function showRegister()
     {
         return view('register');
     }
@@ -27,23 +25,11 @@ public function showRegister()
             'role' => ['required', 'in:admin,supervisor,doctor,caregiver,patient,family'],
             'relation_to_emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
             'emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
-            'password' => ['required_if:role,patient', 'nullable', 'string', 'min:8'],
+            'password' => ['nullable', 'string', 'min:8'],
         ]);
 
         $isPatient = $validated['role'] === 'patient';
-
         $fullName = $validated['first_name'] . ' ' . $validated['last_name'];
-        $relation = null;
-        $emergencyContact = null;
-        $password = null;
-
-        if ($isPatient) {
-            $relation = $validated['relation_to_emergency_contact'] ?? null;
-            $emergencyContact = $validated['emergency_contact'] ?? null;
-            if (!empty($validated['password'])) {
-                $password = Hash::make($validated['password']);
-            }
-        }
 
         User::create([
             'name' => $fullName,
@@ -54,13 +40,13 @@ public function showRegister()
             'date_of_birth' => $validated['date_of_birth'],
             'role' => $validated['role'],
             'family_code' => $validated['family_code'] ?? null,
-            'relation_to_emergency_contact' => $relation,
-            'emergency_contact' => $emergencyContact,
+            'relation_to_emergency_contact' => $isPatient ? ($validated['relation_to_emergency_contact'] ?? null) : null,
+            'emergency_contact' => $isPatient ? ($validated['emergency_contact'] ?? null) : null,
             'approval_status' => 'pending',
-            'password' => $password,
+            'password' => $validated['password'] ?? null,
         ]);
 
-        return redirect()->route('login')->with('status', 'Registration submitted!');
+        return redirect()->route('login')->with('status', 'Registration submitted! Waiting for approval.');
     }
 
     public function showLogin()
@@ -79,6 +65,16 @@ public function showRegister()
             $request->session()->regenerate();
 
             $user = $request->user();
+
+            if ($user->approval_status !== 'approved') {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()
+                    ->withErrors(['email' => 'Your account is pending approval.'])
+                    ->onlyInput('email');
+            }
 
             return match ($user->role ?? null) {
                 'admin', 'supervisor' => redirect()->intended('/roster'),
