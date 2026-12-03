@@ -86,7 +86,8 @@
     </main>
     <aside></aside>
     <footer>
-        <p>© Copyright 2026. All Rights Reserved.</p>
+        <h2>Old Home Management System</h2>
+        <h3>© Copyright 2026. All Rights Reserved.</h3>
     </footer>
 </body>
 </html>
