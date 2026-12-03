@@ -27,7 +27,7 @@ public function showRegister()
             'role' => ['required', 'in:admin,supervisor,doctor,caregiver,patient,family'],
             'relation_to_emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
             'emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
-            'password' => ['required_if:role,patient', 'nullable', 'string', 'min:8'],
+            'password' => ['nullable', 'string', 'min:8'],
         ]);
 
         $isPatient = $validated['role'] === 'patient';
@@ -40,9 +40,10 @@ public function showRegister()
         if ($isPatient) {
             $relation = $validated['relation_to_emergency_contact'] ?? null;
             $emergencyContact = $validated['emergency_contact'] ?? null;
-            if (!empty($validated['password'])) {
-                $password = Hash::make($validated['password']);
-            }
+        }
+
+        if (!empty($validated['password'])) {
+            $password = Hash::make($validated['password']);
         }
 
         User::create([

@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RegistrationApprovalController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,6 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/roster', function () {
         return 'Roster placeholder';
     })->name('roster.index');
+
+
+    Route::get('/employees', [EmployeeController::class, 'index'])
+    ->name('employees.index');
+});
 
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index']);
 });
