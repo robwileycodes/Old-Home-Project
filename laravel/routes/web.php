@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RegistrationApprovalController;
+use App\Http\Controllers\AppointmentController;
 
 Route::get('/', function () {
     return view('index');
@@ -35,6 +36,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/employees/{id}/salary',
         [EmployeeController::class, 'updateSalary'])
         ->name('employees.salary.update');
+
+    Route::get('/appointments', [AppointmentController::class, 'index'])
+        ->name('appointments.index');
+
+    Route::post('/appointments', [AppointmentController::class, 'store'])
+        ->name('appointments.store');
   
     // Registration approval routes
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
