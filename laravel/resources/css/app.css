@@ -58,11 +58,16 @@ header img {
     list-style-type: none;
 }
 
+.logged-in-link button:hover, .logged-out-links ul li a:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
 nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 50px;
+    padding: 40px 50px;
     color: #fff;
     background-color: #002997;
 }
@@ -77,30 +82,16 @@ nav > ul {
 
 nav a {
     color: #fff;
+    font-size: 1.1em;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 nav li {
     position: relative;
-}
-
-nav li ul {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 100;
-}
-
-nav li:hover > ul,
-nav li.open > ul {
-    display: block;
-    background-color: #002997;
-    list-style-type: none;
-}
-
-nav li:hover > ul,
-nav li.open > ul li {
-    width: 100px;
+    margin: 0 20px;
 }
 
 /* main */
@@ -108,6 +99,40 @@ main {
     margin: 40px 20px;
 }
 
+/* home page */
+.welcome-heading {
+    font-weight: bold;
+    text-align: center;
+    font-size: 3em;
+}
+
+.welcome-functions {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 150px 0 200px 0;
+}
+
+.welcome-functions a {
+    display: inline-block;
+    padding: 3.75rem 5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    text-decoration: underline;
+    text-align: center;
+    color: #002997;
+    font-size: 2em;
+    transition-duration: 0.25s ease;
+}
+
+.welcome-functions a:hover {
+    background-color: #f8fafc;
+    border-color: #002997;
+    color: #001f73;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    transition-duration: 0.25s ease;
+}
 
 /* register form */
 .register-heading {
@@ -228,13 +253,198 @@ main {
     background-color: #e2e8f0;
 }
 
+/* login & approval pages */
+.auth-heading,
+.approval-heading {
+    max-width: 960px;
+    width: 100%;
+    margin: 2rem auto 0.75rem;
+    padding: 0 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    box-sizing: border-box;
+    text-align: center;
+}
 
+.login-form,
+.approval-card {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto 3.5rem;
+    padding: 2.25rem 2.5rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.login-form label {
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: #1e293b;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    font-size: 1rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #0033a0;
+    box-shadow: 0 0 0 3px rgba(0, 51, 160, 0.16);
+}
+
+.login-form .form-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0;
+}
+
+.login-form button[type="submit"] {
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #0033a0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-form button[type="submit"]:hover {
+    background-color: #00226b;
+}
+
+.login-form .cancel-link {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #334155;
+    text-decoration: none;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.login-form .cancel-link:hover {
+    background-color: #e2e8f0;
+}
+
+.auth-alert {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto 1.25rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+}
+
+.auth-alert-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.auth-alert-success {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.approval-empty {
+    color: #475569;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.approval-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.approval-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    color: #0f172a;
+}
+
+.approval-table th,
+.approval-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.approval-table th {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-weight: 700;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.approval-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.approval-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-approve,
+.btn-reject {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-approve {
+    color: #ffffff;
+    background-color: #0033a0;
+}
+
+.btn-approve:hover {
+    background-color: #00226b;
+}
+
+.btn-reject {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.btn-reject:hover {
+    background-color: #fecaca;
+}
 
 /* footer */
-
 footer {
     background-color: #002997;
     text-align: center;
     color: #fff;
-    padding: 20px;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    margin-bottom: 16px;
+    font-weight: bold;
+    font-size: 1.5em;
 }
