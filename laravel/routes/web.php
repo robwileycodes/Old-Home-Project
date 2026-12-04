@@ -31,6 +31,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
+
+    Route::post('/employees/{id}/salary',
+        [EmployeeController::class, 'updateSalary'])
+        ->name('employees.salary.update');
   
     // Registration approval routes
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
