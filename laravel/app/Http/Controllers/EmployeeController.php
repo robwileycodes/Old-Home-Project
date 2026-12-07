@@ -21,4 +21,20 @@ class EmployeeController extends Controller
 
         return view('employee_list', compact('employees'));
     }
+
+    public function updateSalary(Request $request, $id)
+    {
+        $request->validate([
+            'salary' => 'required|numeric|min:0'
+        ]);
+
+        $employee = Employee::findOrFail($id);
+
+        $employee->salary = $request->salary;
+
+        $employee->save();
+
+        return redirect()->back()
+            ->with('success', 'Salary updated successfully.');
+    }
 }
