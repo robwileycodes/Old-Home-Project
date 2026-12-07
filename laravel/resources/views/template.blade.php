@@ -41,6 +41,7 @@
                                 <li><a href="#" class="role-admin">Doctor's Appointment</a></li>
                                 <li><a href="#" class="role-admin">New Roster</a></li>
                                 <li><a href="#" class="role-admin">Patients</a></li>
+                                <li><a href="{{ route('patient-info.index') }}" class="role-admin">Additional Patient Info</a></li>
                                 <li><a href="{{ route('employees.index') }}" class="role-admin">Employees</a></li>
                                 <li><a href="#" class="role-admin">Admin Report</a></li>
                                 <li><a href="#" class="role-admin">Roles</a></li>
@@ -48,7 +49,7 @@
                     @endif
 
                     @if (auth()->user()->role === 'supervisor')
-                                <li><a href="#" class="role-supervisor">Additional Patient Info</a></li>
+                                <li><a href="{{ route('patient-info.index') }}" class="role-supervisor">Additional Patient Info</a></li>
                                 <li><a href="#" class="role-supervisor">Doctor's Appointment</a></li>
                                 <li><a href="#" class="role-supervisor">New Roster</a></li>
                                 <li><a href="#" class="role-supervisor">Patients</a></li>

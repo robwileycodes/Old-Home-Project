@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RegistrationApprovalController;
+use App\Http\Controllers\PatientInfoController;
 
 Route::get('/', function () {
     return view('index');
@@ -41,6 +42,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/registration-approval/{user}/reject', [RegistrationApprovalController::class, 'reject'])
         ->name('registration-approval.reject');
+
+    // additional patient info routes
+    Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
+    Route::post('/patient-info', [PatientInfoController::class, 'store'])->name('patient-info.store');
 
     // Temporary role home pages
     Route::get('/doctor/home', function () {
