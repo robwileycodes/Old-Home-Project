@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\PatientInfoController;
+use App\Http\Controllers\RosterController;
 
 Route::get('/', function () {
     return view('index');
@@ -26,9 +27,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/roster', function () {
-        return 'Roster placeholder';
-    })->name('roster.index');
+   Route::get('/roster', [RosterController::class, 'index'])
+    ->name('roster.index');
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
