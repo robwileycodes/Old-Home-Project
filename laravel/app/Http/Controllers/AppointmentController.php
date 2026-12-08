@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Appointment;
 use App\Models\Doctor;
+use App\Models\HealthcareUser;
 
 class AppointmentController extends Controller
 {
@@ -12,7 +13,12 @@ class AppointmentController extends Controller
     {
         $doctors = Doctor::all();
 
-        return view('appointment_schedule', compact('doctors'));
+        $patients = HealthcareUser::where('role', 'patient')->get();
+
+        return view(
+            'appointment_schedule',
+            compact('doctors', 'patients')
+        );
     }
 
     public function store(Request $request)

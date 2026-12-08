@@ -60,8 +60,20 @@
 <form method="POST" action="{{ route('appointments.store') }}">
     @csrf
 
-    <label>Patient ID</label>
-    <input type="text" name="patient_id">
+    <label>Patient</label>
+
+    <select name="patient_id">
+
+        @foreach($patients as $patient)
+
+            <option value="{{ $patient->id }}">
+                {{ $patient->first_name }}
+                {{ $patient->last_name }}
+            </option>
+
+        @endforeach
+
+    </select>
 
 
     <label>Doctor</label>

@@ -7,6 +7,7 @@ use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\PatientInfoController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\RosterController;
+use App\Http\Controllers\DoctorPatientController;
 
 
 Route::get('/', function () {
@@ -54,6 +55,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/registration-approval/{user}/reject', [RegistrationApprovalController::class, 'reject'])
         ->name('registration-approval.reject');
+
+    Route::get('/doctor-patients', [DoctorPatientController::class, 'index'])
+        ->name('doctor-patients.index');
 
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
