@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Prescription;
+use Illuminate\Support\Facades\DB;
 
 class PrescriptionController extends Controller
 {
@@ -11,9 +12,22 @@ class PrescriptionController extends Controller
     {
         $prescriptions = Prescription::all();
 
+        $appointment = DB::table('appointments')->first();
+
+        $canCreate =
+            $appointment &&
+            now()->toDateString() ==
+            date(
+                'Y-m-d',
+                strtotime($appointment->appointment_date)
+            );
+
         return view(
             'prescriptions',
-            compact('prescriptions')
+            compact(
+                'prescriptions',
+                'canCreate'
+            )
         );
     }
 

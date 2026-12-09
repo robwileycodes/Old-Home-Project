@@ -81,7 +81,7 @@ Route::middleware('auth')->group(function () {
 
     // Temporary role home pages
     Route::get('/doctor/home', function () {
-        return view('template');
+        return view('doctor-home');
     })->name('doctor.home');
 
     Route::get('/caregiver/home', function () {
