@@ -9,6 +9,7 @@ use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\DoctorPatientController;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\RoleController;
 
 
 Route::get('/', function () {
@@ -31,8 +32,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-   Route::get('/roster', [RosterController::class, 'index'])
-    ->name('roster.index');
+    Route::get('/roster', [RosterController::class, 'index'])
+        ->name('roster.index');
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
@@ -46,7 +47,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/appointments', [AppointmentController::class, 'store'])
         ->name('appointments.store');
-  
+
     // Registration approval routes
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
         ->name('registration-approval.index');
@@ -68,7 +69,15 @@ Route::middleware('auth')->group(function () {
 
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
+    Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
     Route::post('/patient-info', [PatientInfoController::class, 'store'])->name('patient-info.store');
+
+    // roles page routes
+    Route::get('/roles', [RoleController::class, 'index'])
+    ->name('roles.index');
+
+    Route::post('/roles', [RoleController::class, 'store'])
+        ->name('roles.store');
 
     // Temporary role home pages
     Route::get('/doctor/home', function () {
