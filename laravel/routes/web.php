@@ -4,7 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RegistrationApprovalController;
+use App\Http\Controllers\PatientInfoController;
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\RosterController;
+use App\Http\Controllers\RoleController;
+
 
 Route::get('/', function () {
     return view('index');
@@ -26,12 +30,22 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-   Route::get('/roster', [RosterController::class, 'index'])
-    ->name('roster.index');
+    Route::get('/roster', [RosterController::class, 'index'])
+        ->name('roster.index');
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
-  
+
+    Route::post('/employees/{id}/salary',
+        [EmployeeController::class, 'updateSalary'])
+        ->name('employees.salary.update');
+
+    Route::get('/appointments', [AppointmentController::class, 'index'])
+        ->name('appointments.index');
+
+    Route::post('/appointments', [AppointmentController::class, 'store'])
+        ->name('appointments.store');
+
     // Registration approval routes
     Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
         ->name('registration-approval.index');
@@ -41,6 +55,18 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/registration-approval/{user}/reject', [RegistrationApprovalController::class, 'reject'])
         ->name('registration-approval.reject');
+
+    // additional patient info routes
+    Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
+    Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
+    Route::post('/patient-info', [PatientInfoController::class, 'store'])->name('patient-info.store');
+
+    // roles page routes
+    Route::get('/roles', [RoleController::class, 'index'])
+    ->name('roles.index');
+
+    Route::post('/roles', [RoleController::class, 'store'])
+        ->name('roles.store');
 
     // Temporary role home pages
     Route::get('/doctor/home', function () {
