@@ -43,7 +43,7 @@
                                 <li><a href="{{ route('patient-info.index') }}" class="role-admin">Additional Patient Info</a></li>
                                 <li><a href="{{ route('employees.index') }}" class="role-admin">Employees</a></li>
                                 <li><a href="#" class="role-admin">Admin Report</a></li>
-                                <li><a href="#" class="role-admin">Roles</a></li>
+                                <li><a href="{{ route('roles.index') }}" class="role-admin">Roles</a></li>
                                 <li><a href="#" class="role-admin">Payment</a></li>
                     @endif
 
