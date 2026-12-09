@@ -8,6 +8,7 @@ use App\Http\Controllers\PatientInfoController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\DoctorPatientController;
+use App\Http\Controllers\PrescriptionController;
 
 
 Route::get('/', function () {
@@ -58,6 +59,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/doctor-patients', [DoctorPatientController::class, 'index'])
         ->name('doctor-patients.index');
+
+    Route::get('/prescriptions', [PrescriptionController::class, 'index'])
+        ->name('prescriptions.index');
+
+    Route::post('/prescriptions', [PrescriptionController::class, 'store'])
+        ->name('prescriptions.store');
 
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
