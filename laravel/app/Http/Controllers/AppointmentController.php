@@ -8,15 +8,23 @@ use App\Models\Doctor;
 
 class AppointmentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        if (! in_array($request->user()?->role, ['admin', 'supervisor'], true)) {
+            abort(403, 'Unauthorized');
+        }
+
         $doctors = Doctor::all();
 
-        return view('appointment_schedule', compact('doctors'));
+        return view('appointment-schedule', compact('doctors'));
     }
 
     public function store(Request $request)
     {
+        if (! in_array($request->user()?->role, ['admin', 'supervisor'], true)) {
+            abort(403, 'Unauthorized');
+        }
+
         $request->validate([
             'patient_id' => 'required',
             'doctor_name' => 'required',

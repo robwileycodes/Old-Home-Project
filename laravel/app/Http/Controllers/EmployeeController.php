@@ -9,6 +9,10 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
+        if (! in_array($request->user()?->role, ['admin', 'supervisor'], true)) {
+            abort(403, 'Unauthorized');
+        }
+
         $search = $request->search;
 
         $employees = Employee::query()
@@ -24,6 +28,10 @@ class EmployeeController extends Controller
 
     public function updateSalary(Request $request, $id)
     {
+        if ($request->user()?->role !== 'admin') {
+            abort(403, 'Unauthorized');
+        }
+
         $request->validate([
             'salary' => 'required|numeric|min:0'
         ]);
