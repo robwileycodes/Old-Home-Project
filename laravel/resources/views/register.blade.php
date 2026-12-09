@@ -54,7 +54,6 @@
             <label for="role">Role</label>
             <select id="role" name="role" required>
                 <option value="">-- Select Role --</option>
-                <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
                 <option value="supervisor" {{ old('role') === 'supervisor' ? 'selected' : '' }}>Supervisor</option>
                 <option value="doctor" {{ old('role') === 'doctor' ? 'selected' : '' }}>Doctor</option>
                 <option value="caregiver" {{ old('role') === 'caregiver' ? 'selected' : '' }}>Caregiver</option>
