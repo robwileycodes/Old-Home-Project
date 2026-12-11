@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class PatientInfoController extends Controller
 {
@@ -44,6 +45,7 @@ class PatientInfoController extends Controller
 
         $displayName = $patientUser->name ?: trim(($patientUser->first_name ?? '') . ' ' . ($patientUser->last_name ?? ''));
         $patientRecord = Patient::where('user_id', $patientUser->id)->first();
+        Carbon::parse($patientRecord->admission_date)->format('Y-m-d');
 
         return response()->json([
             'found' => true,
