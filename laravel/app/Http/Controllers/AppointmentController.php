@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\HealthcareUser;
+use App\Models\Roster;
 
 class AppointmentController extends Controller
 {
@@ -15,15 +16,38 @@ class AppointmentController extends Controller
             abort(403, 'Unauthorized');
         }
 
-        $doctors = Doctor::all();
+        $selectedDate = $request->appointment_date;
+
+        if ($selectedDate) {
+
+            $roster = Roster::where(
+                'roster_date',
+                $selectedDate
+            )->first();
+
+            if ($roster) {
+
+                $doctors = Doctor::where(
+                    'id',
+                    $roster->doctor_id
+                )->get();
+
+            } else {
+
+                $doctors = collect();
+            }
+
+        } else {
+
+            $doctors = Doctor::all();
+        }
 
         $patients = HealthcareUser::where('role', 'patient')->get();
 
         return view(
-            'appointment_schedule',
+            'appointment-schedule',
             compact('doctors', 'patients')
         );
-        return view('appointment-schedule', compact('doctors'));
     }
 
     public function store(Request $request)

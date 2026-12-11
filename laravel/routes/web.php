@@ -67,6 +67,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/prescriptions', [PrescriptionController::class, 'store'])
         ->name('prescriptions.store');
 
+    Route::post('/roster', [RosterController::class, 'store'])
+        ->name('roster.store');
+
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
     Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
