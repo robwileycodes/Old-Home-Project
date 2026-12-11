@@ -10,6 +10,8 @@ use App\Http\Controllers\RosterController;
 use App\Http\Controllers\DoctorPatientController;
 use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PatientHomeController;
+use App\Http\Controllers\FamilyHomeController;
 
 
 Route::get('/', function () {
@@ -67,6 +69,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/prescriptions', [PrescriptionController::class, 'store'])
         ->name('prescriptions.store');
 
+    Route::post('/roster', [RosterController::class, 'store'])
+        ->name('roster.store');
+
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
     Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
@@ -81,19 +86,17 @@ Route::middleware('auth')->group(function () {
 
     // Temporary role home pages
     Route::get('/doctor/home', function () {
-        return view('template');
+        return view('doctor-home');
     })->name('doctor.home');
 
     Route::get('/caregiver/home', function () {
         return view('template');
     })->name('caregiver.home');
 
-    Route::get('/patient/home', function () {
-        return view('template');
-    })->name('patient.home');
+  Route::get('/patient/home', [PatientHomeController::class, 'index'])
+    ->name('patient.home');
 
-    Route::get('/family/home', function () {
-        return view('template');
-    })->name('family.home');
+    Route::get('/family/home', [FamilyHomeController::class, 'index'])
+    ->name('family.home');
 
 });
