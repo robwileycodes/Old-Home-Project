@@ -18,6 +18,7 @@ class EmployeeController extends Controller
         $employees = Employee::query()
             ->when($search, function ($query) use ($search) {
                 $query->where('employee_id', 'like', "%{$search}%")
+                      ->orWhere('name', 'like', "%{$search}%")
                       ->orWhere('role', 'like', "%{$search}%")
                       ->orWhere('salary', 'like', "%{$search}%");
             })

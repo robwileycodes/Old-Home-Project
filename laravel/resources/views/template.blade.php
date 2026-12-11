@@ -67,15 +67,11 @@
                     @endif
 
                     @if (auth()->user()->role === 'patient')
-                        <div class="patient-link">
-                            <li><a href="{{ route('patient.home') }}" class="role-patient">Patient's Home</a></li>
-                        </div>
+                        <li class="patient-link"><a href="{{ route('patient.home') }}" class="role-patient">Patient's Home</a></li>
                     @endif
 
                     @if (auth()->user()->role === 'family')
-                        <div class="family-link">
-                            <li><a href="{{ route('family.home') }}" class="role-family">Family Member's Home</a></li>
-                        </div>
+                        <li class="family-link"><a href="{{ route('family.home') }}" class="role-family">Family Member's Home</a></li>
                     @endif
                 @endauth
             </ul>
