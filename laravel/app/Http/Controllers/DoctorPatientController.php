@@ -12,9 +12,15 @@ class DoctorPatientController extends Controller
             ->where('role', 'patient')
             ->get();
 
+        $appointments = DB::table('appointments')
+            ->get();
+
         return view(
             'doctor-patients',
-            compact('patients')
+            compact(
+                'patients',
+                'appointments'
+            )
         );
     }
 }

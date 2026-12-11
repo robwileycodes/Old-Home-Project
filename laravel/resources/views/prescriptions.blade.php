@@ -70,6 +70,8 @@
     @endforeach
 </table>
 
+@if($canCreate)
+
 <h2>New Prescription</h2>
 
 <form method="POST" action="{{ route('prescriptions.store') }}">
@@ -106,3 +108,11 @@
         Save Prescription
     </button>
 </form>
+
+@else
+
+<p>
+    Prescriptions can only be created on the appointment date.
+</p>
+
+@endif

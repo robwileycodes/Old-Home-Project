@@ -66,3 +66,38 @@
     @endforeach
 
 </table>
+
+<h2>Appointments</h2>
+
+<table>
+
+    <tr>
+        <th>Patient ID</th>
+        <th>Appointment Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach($appointments as $appointment)
+
+    <tr>
+
+        <td>{{ $appointment->patient_id }}</td>
+
+        <td>{{ $appointment->appointment_date }}</td>
+
+        <td>{{ $appointment->status }}</td>
+
+        <td>
+
+            <a href="{{ route('prescriptions.index') }}">
+                View Prescriptions
+            </a>
+
+        </td>
+
+    </tr>
+
+    @endforeach
+
+</table>

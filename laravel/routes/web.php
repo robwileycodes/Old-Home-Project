@@ -67,6 +67,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/prescriptions', [PrescriptionController::class, 'store'])
         ->name('prescriptions.store');
 
+    Route::post('/roster', [RosterController::class, 'store'])
+        ->name('roster.store');
+
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
     Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
@@ -81,7 +84,7 @@ Route::middleware('auth')->group(function () {
 
     // Temporary role home pages
     Route::get('/doctor/home', function () {
-        return view('template');
+        return view('doctor-home');
     })->name('doctor.home');
 
     Route::get('/caregiver/home', function () {
