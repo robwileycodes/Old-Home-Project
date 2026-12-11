@@ -18,6 +18,8 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $table = 'healthcare_users';
+
     protected $fillable = [
         'name',
         'first_name',
