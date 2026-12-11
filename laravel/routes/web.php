@@ -10,6 +10,8 @@ use App\Http\Controllers\RosterController;
 use App\Http\Controllers\DoctorPatientController;
 use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PatientHomeController;
+use App\Http\Controllers\FamilyHomeController;
 
 
 Route::get('/', function () {
@@ -91,12 +93,10 @@ Route::middleware('auth')->group(function () {
         return view('template');
     })->name('caregiver.home');
 
-    Route::get('/patient/home', function () {
-        return view('template');
-    })->name('patient.home');
+  Route::get('/patient/home', [PatientHomeController::class, 'index'])
+    ->name('patient.home');
 
-    Route::get('/family/home', function () {
-        return view('template');
-    })->name('family.home');
+    Route::get('/family/home', [FamilyHomeController::class, 'index'])
+    ->name('family.home');
 
 });
