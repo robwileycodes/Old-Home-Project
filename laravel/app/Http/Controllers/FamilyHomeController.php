@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class PatientHomeController extends Controller
+class FamilyHomeController extends Controller
 {
     public function index()
     {

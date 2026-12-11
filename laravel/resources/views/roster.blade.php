@@ -4,74 +4,52 @@
 
 <h1>Create Daily Roster</h1>
 
-@if(session('success'))
-    <p>{{ session('success') }}</p>
+@if (session('success'))
+    <div class="auth-alert auth-alert-success">
+        <p>{{ session('success') }}</p>
+    </div>
 @endif
 
-<form method="POST" action="{{ route('roster.store') }}">
+@if ($errors->any())
+    <div class="auth-alert auth-alert-error">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+<form method="POST" action="{{ route('roster.store') }}" class="register-form">
     @csrf
 
-    <div>
-        <label for="roster_date">Date</label>
-        <input type="date"
-               id="roster_date"
-               name="roster_date"
-               required>
+    <div class="form-row">
+        <div class="form-field">
+            <label for="roster_date">Date</label>
+            <input
+                type="date"
+                id="roster_date"
+                name="roster_date"
+                value="{{ old('roster_date') }}"
+                required
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="doctor">Doctor ID</label>
+            <input
+                type="number"
+                id="doctor"
+                name="doctor"
+                value="{{ old('doctor') }}"
+                required
+            >
+        </div>
     </div>
 
-    <div>
-        <label for="patient_group">Patient Group</label>
-        <input type="text"
-               id="patient_group"
-               name="patient_group">
+    <div class="form-actions">
+        <button type="submit">Create Roster</button>
     </div>
-
-    <div>
-        <label for="supervisor">Supervisor</label>
-        <input type="text"
-               id="supervisor"
-               name="supervisor">
-    </div>
-
-    <div>
-        <label for="doctor">Doctor ID</label>
-        <input type="number"
-               id="doctor"
-               name="doctor"
-               required>
-    </div>
-
-    <div>
-        <label for="caregiver1">Caregiver 1</label>
-        <input type="text"
-               id="caregiver1"
-               name="caregiver1">
-    </div>
-
-    <div>
-        <label for="caregiver2">Caregiver 2</label>
-        <input type="text"
-               id="caregiver2"
-               name="caregiver2">
-    </div>
-
-    <div>
-        <label for="caregiver3">Caregiver 3</label>
-        <input type="text"
-               id="caregiver3"
-               name="caregiver3">
-    </div>
-
-    <div>
-        <label for="caregiver4">Caregiver 4</label>
-        <input type="text"
-               id="caregiver4"
-               name="caregiver4">
-    </div>
-
-    <button type="submit">
-        Create Roster
-    </button>
 </form>
 
 @endsection

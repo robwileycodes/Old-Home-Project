@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Roster;
+use Illuminate\Http\Request;
 
 class RosterController extends Controller
 {
@@ -14,9 +14,14 @@ class RosterController extends Controller
 
     public function store(Request $request)
     {
+        $validated = $request->validate([
+            'roster_date' => ['required', 'date'],
+            'doctor' => ['required', 'integer', 'exists:doctors,id'],
+        ]);
+
         Roster::create([
-            'roster_date' => $request->roster_date,
-            'doctor_id' => $request->doctor,
+            'roster_date' => $validated['roster_date'],
+            'doctor_id' => $validated['doctor'],
         ]);
 
         return redirect()->back()

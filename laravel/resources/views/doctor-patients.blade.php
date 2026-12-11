@@ -1,15 +1,4 @@
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        padding: 30px;
-    }
-
-    h1 {
-        color: #2c3e50;
-        margin-bottom: 20px;
-    }
-
     table {
         width: 100%;
         border-collapse: collapse;
@@ -38,6 +27,9 @@
     }
 </style>
 
+@extends('template')
+
+@section('content')
 <h1>Doctor Patients</h1>
 
 <table>

@@ -3,9 +3,9 @@
 @section('content')
     <h1 class="auth-heading">Employees</h1>
 
-    @if (session('status'))
+    @if (session('success'))
         <div class="auth-alert auth-alert-success">
-            <p>{{ session('status') }}</p>
+            <p>{{ session('success') }}</p>
         </div>
     @endif
 
