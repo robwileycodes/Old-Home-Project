@@ -1,29 +1,6 @@
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        padding: 30px;
-    }
+@extends('template')
 
-    h1 {
-        color: #2c3e50;
-    }
-
-    .card {
-        background: white;
-        padding: 20px;
-        margin-bottom: 15px;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,.1);
-    }
-
-    a {
-        text-decoration: none;
-        color: #007bff;
-        font-weight: bold;
-    }
-</style>
-
+@section('content')
 <h1>Doctor Dashboard</h1>
 
 <div class="card">

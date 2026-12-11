@@ -90,13 +90,12 @@ Route::middleware('auth')->group(function () {
     })->name('doctor.home');
 
     Route::get('/caregiver/home', function () {
-        return view('template');
+        return view('caregiver-home');
     })->name('caregiver.home');
 
-  Route::get('/patient/home', [PatientHomeController::class, 'index'])
+    Route::get('/patient/home', [PatientHomeController::class, 'index'])
     ->name('patient.home');
 
     Route::get('/family/home', [FamilyHomeController::class, 'index'])
     ->name('family.home');
-
 });

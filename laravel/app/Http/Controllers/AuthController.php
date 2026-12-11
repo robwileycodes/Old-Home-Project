@@ -25,7 +25,7 @@ class AuthController extends Controller
             'role' => ['required', 'in:admin,supervisor,doctor,caregiver,patient,family'],
             'relation_to_emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
             'emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
-            'password' => ['nullable', 'string', 'min:8'],
+            'password' => ['required', 'string', 'min:8'],
         ]);
 
         $isPatient = $validated['role'] === 'patient';
