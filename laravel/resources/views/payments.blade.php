@@ -60,6 +60,32 @@
                 Save Balance
             </button>
         </form>
+
+        <form action="{{ route('payments.update-charges') }}"
+              method="POST"
+              class="payment-form">
+
+            @csrf
+
+            <label for="billing_patient_id">Patient ID</label>
+
+            <select name="patient_id" id="billing_patient_id" required>
+                <option value="">Choose a Patient</option>
+
+                @foreach($patients as $patient)
+                    <option value="{{ $patient->id }}">
+                        {{ $patient->first_name }}
+                        {{ $patient->last_name }}
+                        (ID: {{ $patient->id }})
+                    </option>
+                @endforeach
+            </select>
+
+            <button type="submit" class="payment-btn">
+                Update Charges
+            </button>
+
+        </form>
     </div>
 
     <div class="payment-card">

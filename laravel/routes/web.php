@@ -75,12 +75,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/roster', [RosterController::class, 'store'])
         ->name('roster.store');
 
+        
     // Payment routes
     Route::get('/payments', [PaymentController::class, 'index'])
         ->name('payments.index');
 
     Route::post('/payments', [PaymentController::class, 'store'])
         ->name('payments.store');
+
+    Route::post('/payments/update-charges', [PaymentController::class, 'updateCharges'])
+        ->name('payments.update-charges');
 
     Route::post('/payments/{payment}/pay', [PaymentController::class, 'pay'])
         ->name('payments.pay');
