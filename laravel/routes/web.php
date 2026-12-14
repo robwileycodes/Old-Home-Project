@@ -14,6 +14,7 @@ use App\Http\Controllers\PatientHomeController;
 use App\Http\Controllers\FamilyHomeController;
 use App\Http\Controllers\AdminReportController;
 use App\Http\Controllers\PatientListController;
+use App\Http\Controllers\PaymentController;
 
 
 Route::get('/', function () {
@@ -73,6 +74,17 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/roster', [RosterController::class, 'store'])
         ->name('roster.store');
+
+    // Payment routes
+    Route::get('/payments', [PaymentController::class, 'index'])
+        ->name('payments.index');
+
+    Route::post('/payments', [PaymentController::class, 'store'])
+        ->name('payments.store');
+
+    Route::post('/payments/{payment}/pay', [PaymentController::class, 'pay'])
+        ->name('payments.pay');
+
 
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
