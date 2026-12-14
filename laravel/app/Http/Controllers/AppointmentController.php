@@ -23,7 +23,7 @@ class AppointmentController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'patient_id' => ['required', 'integer'],
+            'patient_id' => ['required', 'integer', 'exists:healthcare_users,id'],
             'appointment_date' => ['required', 'date'],
             'doctor_id' => ['required', 'integer', 'exists:doctors,id'],
         ]);

@@ -45,13 +45,16 @@ class PatientInfoController extends Controller
 
         $displayName = $patientUser->name ?: trim(($patientUser->first_name ?? '') . ' ' . ($patientUser->last_name ?? ''));
         $patientRecord = Patient::where('user_id', $patientUser->id)->first();
-        Carbon::parse($patientRecord->admission_date)->format('Y-m-d');
+
+        $admissionDate = $patientRecord?->admission_date
+            ? Carbon::parse($patientRecord->admission_date)->format('Y-m-d')
+            : '';
 
         return response()->json([
             'found' => true,
             'name' => $displayName,
             'group' => $patientRecord?->group ?? '',
-            'admission_date' => $patientRecord?->admission_date ?? '',
+            'admission_date' => $admissionDate,
         ]);
     }
 
