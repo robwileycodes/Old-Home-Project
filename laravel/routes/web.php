@@ -12,7 +12,9 @@ use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PatientHomeController;
 use App\Http\Controllers\FamilyHomeController;
+use App\Http\Controllers\AdminReportController;
 use App\Http\Controllers\PatientListController;
+
 
 Route::get('/', function () {
     return view('index');
@@ -76,6 +78,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
     Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
     Route::post('/patient-info', [PatientInfoController::class, 'store'])->name('patient-info.store');
+
+    // Admin report route
+    Route::get('/admin-report', [AdminReportController::class, 'index'])
+        ->name('admin-report.index');
 
     // patient list view
     Route::get('/patients', [PatientListController::class, 'index'])->name('patients.index');
