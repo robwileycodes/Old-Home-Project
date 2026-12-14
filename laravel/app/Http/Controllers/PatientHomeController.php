@@ -9,8 +9,8 @@ class PatientHomeController extends Controller
     public function index()
     {
         $patient = [
-            'patient_id' => 'P001',
-            'patient_name' => 'Test Patient',
+            'patient_id' => '',
+            'patient_name' => '',
             'date' => date('Y-m-d'),
             'doctor_name' => '',
             'appointment' => '',
