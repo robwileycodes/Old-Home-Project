@@ -1,3 +1,7 @@
+@extends('template')
+
+@section('content')
+
 <style>
     table {
         width: 100%;
@@ -26,10 +30,6 @@
         background-color: #e9ecef;
     }
 </style>
-
-@extends('template')
-
-@section('content')
 <h1>Doctor Patients</h1>
 
 <table>

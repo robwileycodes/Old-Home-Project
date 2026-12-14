@@ -13,6 +13,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PatientHomeController;
 use App\Http\Controllers\FamilyHomeController;
 use App\Http\Controllers\AdminReportController;
+use App\Http\Controllers\PatientListController;
 
 
 Route::get('/', function () {
@@ -82,6 +83,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin-report', [AdminReportController::class, 'index'])
         ->name('admin-report.index');
 
+    // patient list view
+    Route::get('/patients', [PatientListController::class, 'index'])->name('patients.index');
 
     // roles page routes
     Route::get('/roles', [RoleController::class, 'index'])
