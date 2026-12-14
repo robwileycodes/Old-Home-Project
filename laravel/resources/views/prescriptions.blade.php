@@ -1,10 +1,8 @@
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        padding: 30px;
-    }
+@extends('template')
 
+@section('content')
+
+<style>
     table {
         width: 100%;
         border-collapse: collapse;
@@ -43,10 +41,6 @@
 </style>
 
 <h1>Prescriptions</h1>
-
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
 
 <h2>Previous Prescriptions</h2>
 

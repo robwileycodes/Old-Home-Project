@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Prescription;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PrescriptionController extends Controller
@@ -33,15 +33,17 @@ class PrescriptionController extends Controller
 
     public function store(Request $request)
     {
-        Prescription::create([
-            'patient_id' => $request->patient_id,
-            'appointment_link' => $request->appointment_link,
-            'doctor_notes' => $request->doctor_notes,
-            'medication_name' => $request->medication_name,
-            'dosage' => $request->dosage,
-            'frequency' => $request->frequency,
-            'duration_days' => $request->duration_days,
+        $validated = $request->validate([
+            'patient_id' => ['required', 'integer', 'exists:healthcare_users,id'],
+            'appointment_link' => ['nullable', 'string', 'max:255'],
+            'doctor_notes' => ['nullable', 'string'],
+            'medication_name' => ['required', 'string', 'max:255'],
+            'dosage' => ['required', 'string', 'max:255'],
+            'frequency' => ['required', 'string', 'max:255'],
+            'duration_days' => ['nullable', 'integer', 'min:1'],
         ]);
+
+        Prescription::create($validated);
 
         return redirect()->back()
             ->with('success', 'Prescription created.');
