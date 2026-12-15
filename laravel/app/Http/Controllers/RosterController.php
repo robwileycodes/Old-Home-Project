@@ -12,6 +12,11 @@ class RosterController extends Controller
         return view('roster');
     }
 
+    public function create()
+    {
+        return view('new_roster');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -24,7 +29,7 @@ class RosterController extends Controller
             'doctor_id' => $validated['doctor'],
         ]);
 
-        return redirect()->back()
+        return redirect()->route('roster.index')
             ->with('success', 'Roster created.');
     }
 }

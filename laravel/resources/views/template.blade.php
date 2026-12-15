@@ -38,19 +38,17 @@
                     @if (auth()->user()->role === 'admin')
                                 <li><a href="{{ route('registration-approval.index') }}" class="role-admin">Registration Approval</a></li>
                                 <li><a href="{{ route('appointments.index') }}" class="role-admin">Doctor's Appointment</a></li>
-                                <li><a href="#" class="role-admin">New Roster</a></li>
                                 <li><a href="{{ route('patients.index') }}" class="role-admin">Patients</a></li>
                                 <li><a href="{{ route('patient-info.index') }}" class="role-admin">Additional Patient Info</a></li>
                                 <li><a href="{{ route('employees.index') }}" class="role-admin">Employees</a></li>
                                 <li><a href="{{ route('admin-report.index') }}" class="role-admin">Admin Report</a></li>
                                 <li><a href="{{ route('roles.index') }}" class="role-admin">Roles</a></li>
-                                <li><a href="#" class="role-admin">Payment</a></li>
+                                <li><a href="{{ route('payments.index') }}" class="role-admin">Payment</a></li>
                     @endif
 
                     @if (auth()->user()->role === 'supervisor')
                                 <li><a href="{{ route('patient-info.index') }}" class="role-supervisor">Additional Patient Info</a></li>
                                 <li><a href="{{ route('appointments.index') }}" class="role-supervisor">Doctor's Appointment</a></li>
-                                <li><a href="#" class="role-supervisor">New Roster</a></li>
                                 <li><a href="{{ route('patients.index') }}" class="role-supervisor">Patients</a></li>
                                 <li><a href="{{ route('employees.index') }}" class="role-supervisor">Employees</a></li>
                                 <li><a href="{{ route('admin-report.index') }}" class="role-supervisor">Admin Report</a></li>
