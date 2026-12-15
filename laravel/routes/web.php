@@ -14,6 +14,7 @@ use App\Http\Controllers\PatientHomeController;
 use App\Http\Controllers\FamilyHomeController;
 use App\Http\Controllers\AdminReportController;
 use App\Http\Controllers\PatientListController;
+use App\Http\Controllers\CaregiverHomeController;
 
 
 Route::get('/', function () {
@@ -38,6 +39,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/roster', [RosterController::class, 'index'])
         ->name('roster.index');
+
+        Route::get('/roster/new', [RosterController::class, 'create'])
+    ->name('roster.create');
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
@@ -83,7 +87,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin-report', [AdminReportController::class, 'index'])
         ->name('admin-report.index');
 
-    // patient list view
+    // patient list viewr
     Route::get('/patients', [PatientListController::class, 'index'])->name('patients.index');
 
     // roles page routes
@@ -98,9 +102,8 @@ Route::middleware('auth')->group(function () {
         return view('doctor-home');
     })->name('doctor.home');
 
-    Route::get('/caregiver/home', function () {
-        return view('caregiver-home');
-    })->name('caregiver.home');
+Route::get('/caregiver/home', [CaregiverHomeController::class, 'index'])
+    ->name('caregiver.home');
 
     Route::get('/patient/home', [PatientHomeController::class, 'index'])
     ->name('patient.home');
