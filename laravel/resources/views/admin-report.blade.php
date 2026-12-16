@@ -2,38 +2,44 @@
 
 @section('content')
 
-<h1>Missed Activities Report</h1>
+<h1 class="report-heading">Missed Activities Report</h1>
 
-@if($missedLogs->isEmpty())
+<div class="report-card">
 
-    <p>No missed activities found.</p>
+    @if($missedLogs->isEmpty())
 
-@else
+        <p class="report-empty">No missed activities found.</p>
 
-    <table>
+    @else
 
-        <tr>
-            <th>Patient ID</th>
-            <th>Medicine</th>
-            <th>Medicine Taken</th>
-            <th>Meal</th>
-            <th>Meal Completed</th>
-        </tr>
+        <div class="report-table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Medicine</th>
+                        <th>Medicine Taken</th>
+                        <th>Meal</th>
+                        <th>Meal Completed</th>
+                    </tr>
+                </thead>
 
-        @foreach($missedLogs as $log)
+                <tbody>
+                    @foreach($missedLogs as $log)
+                    <tr>
+                        <td>{{ $log->patient_id }}</td>
+                        <td>{{ $log->medicine_name }}</td>
+                        <td>{{ $log->medicine_taken ? 'Yes' : 'No' }}</td>
+                        <td>{{ $log->meal_type }}</td>
+                        <td>{{ $log->meal_completed ? 'Yes' : 'No' }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
 
-        <tr>
-            <td>{{ $log->patient_id }}</td>
-            <td>{{ $log->medicine_name }}</td>
-            <td>{{ $log->medicine_taken ? 'Yes' : 'No' }}</td>
-            <td>{{ $log->meal_type }}</td>
-            <td>{{ $log->meal_completed ? 'Yes' : 'No' }}</td>
-        </tr>
+    @endif
 
-        @endforeach
-
-    </table>
-
-@endif
+</div>
 
 @endsection
