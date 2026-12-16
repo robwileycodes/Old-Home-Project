@@ -30,11 +30,38 @@
 
 <br>
 
-<table border="1">
+<table>
 
     <tr>
         <th>Doctor's Name</th>
         <th>Doctor's Appointment</th>
         <th>Caregiver's Name</th>
         <th>Morning Medicine</th>
+        <th>Afternoon Medicine</th>
+        <th>Night Medicine</th>
+        <th>Breakfast</th>
+        <th>Lunch</th>
+        <th>Dinner</th>
+    </tr>
+
+    <tr>
+        <td>Not Assigned</td>
+        <td>None</td>
+        <td>Not Assigned</td>
+        <td>None</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Not Recorded</td>
+        <td>Not Recorded</td>
+        <td>Not Recorded</td>
+    </tr>
+
+</table>
+
+<p>
+    Family members must enter a valid Family Code and Patient ID
+    to view patient information.
+</p>
+
+@endsection
        
