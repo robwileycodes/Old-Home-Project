@@ -118,12 +118,12 @@ Route::middleware('auth')->group(function () {
         return view('doctor-home');
     })->name('doctor.home');
 
-Route::get('/caregiver/home', [CaregiverHomeController::class, 'index'])
+    Route::get('/caregiver/home', [CaregiverHomeController::class, 'index'])
     ->name('caregiver.home');
 
     Route::get('/patient/home', [PatientHomeController::class, 'index'])
     ->name('patient.home');
 
-    Route::get('/family/home', [FamilyHomeController::class, 'index'])
+Route::get('/family/home', [FamilyHomeController::class, 'index'])
     ->name('family.home');
 });
