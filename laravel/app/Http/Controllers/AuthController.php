@@ -19,10 +19,10 @@ class AuthController extends Controller
             'phone' => ['required', 'string', 'max:25'],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'email' => ['required', 'email', 'max:255', 'unique:healthcare_users,email'],
             'date_of_birth' => ['required', 'date'],
             'family_code' => ['nullable', 'string', 'max:255'],
-            'role' => ['required', 'in:admin,supervisor,doctor,caregiver,patient,family'],
+            'role' => ['required', 'in:admin,supervisor,doctor,caregiver,patient,family_member'],
             'relation_to_emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
             'emergency_contact' => ['required_if:role,patient', 'nullable', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:8'],
@@ -43,7 +43,7 @@ class AuthController extends Controller
             'relation_to_emergency_contact' => $isPatient ? ($validated['relation_to_emergency_contact'] ?? null) : null,
             'emergency_contact' => $isPatient ? ($validated['emergency_contact'] ?? null) : null,
             'approval_status' => 'pending',
-            'password' => $validated['password'] ?? null,
+            'password' => $validated['password'],
         ]);
 
         return redirect()->route('login')->with('status', 'Registration submitted! Waiting for approval.');
@@ -81,7 +81,7 @@ class AuthController extends Controller
                 'doctor' => redirect()->intended('/doctor/home'),
                 'caregiver' => redirect()->intended('/caregiver/home'),
                 'patient' => redirect()->intended('/patient/home'),
-                'family' => redirect()->intended('/family/home'),
+                'family_member' => redirect()->intended('/family/home'),
                 default => redirect()->intended('/'),
             };
         }
