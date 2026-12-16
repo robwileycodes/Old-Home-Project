@@ -124,6 +124,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/patient/home', [PatientHomeController::class, 'index'])
     ->name('patient.home');
 
-    Route::get('/family/home', [FamilyHomeController::class, 'index'])
+Route::get('/family/home', [FamilyHomeController::class, 'index'])
     ->name('family.home');
 });
