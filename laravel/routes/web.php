@@ -14,6 +14,8 @@ use App\Http\Controllers\PatientHomeController;
 use App\Http\Controllers\FamilyHomeController;
 use App\Http\Controllers\AdminReportController;
 use App\Http\Controllers\PatientListController;
+use App\Http\Controllers\CaregiverHomeController;
+use App\Http\Controllers\PaymentController;
 
 
 Route::get('/', function () {
@@ -38,6 +40,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/roster', [RosterController::class, 'index'])
         ->name('roster.index');
+
+        Route::get('/roster/new', [RosterController::class, 'create'])
+    ->name('roster.create');
 
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employees.index');
@@ -74,6 +79,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/roster', [RosterController::class, 'store'])
         ->name('roster.store');
 
+        
+    // Payment routes
+    Route::get('/payments', [PaymentController::class, 'index'])
+        ->name('payments.index');
+
+    Route::post('/payments', [PaymentController::class, 'store'])
+        ->name('payments.store');
+
+    Route::post('/payments/update-charges', [PaymentController::class, 'updateCharges'])
+        ->name('payments.update-charges');
+
+    Route::post('/payments/{payment}/pay', [PaymentController::class, 'pay'])
+        ->name('payments.pay');
+
+
     // additional patient info routes
     Route::get('/patient-info', [PatientInfoController::class, 'index'])->name('patient-info.index');
     Route::get('/patient-info/lookup/{id}', [PatientInfoController::class, 'lookup'])->name('patient-info.lookup');
@@ -83,7 +103,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin-report', [AdminReportController::class, 'index'])
         ->name('admin-report.index');
 
-    // patient list view
+    // patient list viewr
     Route::get('/patients', [PatientListController::class, 'index'])->name('patients.index');
 
     // roles page routes
@@ -98,9 +118,8 @@ Route::middleware('auth')->group(function () {
         return view('doctor-home');
     })->name('doctor.home');
 
-    Route::get('/caregiver/home', function () {
-        return view('caregiver-home');
-    })->name('caregiver.home');
+Route::get('/caregiver/home', [CaregiverHomeController::class, 'index'])
+    ->name('caregiver.home');
 
     Route::get('/patient/home', [PatientHomeController::class, 'index'])
     ->name('patient.home');
