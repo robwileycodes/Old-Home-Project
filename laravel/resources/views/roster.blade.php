@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h1>Create Daily Roster</h1>
+<h1>Roster</h1>
 
 @if (session('success'))
     <div class="auth-alert auth-alert-success">
@@ -20,36 +20,50 @@
     </div>
 @endif
 
-<form method="POST" action="{{ route('roster.store') }}" class="register-form">
-    @csrf
+@if (auth()->user()->role === 'admin' || auth()->user()->role === 'supervisor')
 
-    <div class="form-row">
-        <div class="form-field">
-            <label for="roster_date">Date</label>
-            <input
-                type="date"
-                id="roster_date"
-                name="roster_date"
-                value="{{ old('roster_date') }}"
-                required
-            >
+    <h2>Create Daily Roster</h2>
+
+    <form method="POST" action="{{ route('roster.store') }}" class="register-form">
+        @csrf
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="roster_date">Date</label>
+                <input
+                    type="date"
+                    id="roster_date"
+                    name="roster_date"
+                    value="{{ old('roster_date') }}"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="doctor">Doctor ID</label>
+                <input
+                    type="number"
+                    id="doctor"
+                    name="doctor"
+                    value="{{ old('doctor') }}"
+                    required
+                >
+            </div>
         </div>
 
-        <div class="form-field">
-            <label for="doctor">Doctor ID</label>
-            <input
-                type="number"
-                id="doctor"
-                name="doctor"
-                value="{{ old('doctor') }}"
-                required
-            >
+        <div class="form-actions">
+            <button type="submit">Create Roster</button>
         </div>
-    </div>
+    </form>
 
-    <div class="form-actions">
-        <button type="submit">Create Roster</button>
-    </div>
-</form>
+@else
+
+    <h2>Current Roster</h2>
+
+    <p>
+        Roster information will be displayed here when available.
+    </p>
+
+@endif
 
 @endsection
