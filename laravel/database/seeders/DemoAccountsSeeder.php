@@ -71,7 +71,7 @@ class DemoAccountsSeeder extends Seeder
                 'first_name' => 'Frank',
                 'last_name' => 'Miller',
                 'name' => 'Frank Miller',
-                'email' => 'family_member1@family_member.com',
+                'email' => 'familymember1@familymember.com',
                 'role' => 'family_member',
                 'approval_status' => 'approved',
                 'phone' => '555-0105',
