@@ -23,6 +23,6 @@ class FamilyHomeController extends Controller
             'dinner' => ''
         ];
 
-        return view('patient_home', compact('patient'));
+        return view('family_home', compact('patient'));
     }
 }
