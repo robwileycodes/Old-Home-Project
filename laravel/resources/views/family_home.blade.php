@@ -4,21 +4,21 @@
 
 <h1>Family Member Home</h1>
 
-<form>
+<form method="GET">
 
     <div>
         <label for="family_date">Date</label>
-        <input type="date" id="family_date" value="{{ date('Y-m-d') }}">
+        <input type="date" id="family_date" name="date" value="{{ request('date', $patient['date'] ?? date('Y-m-d')) }}">
     </div>
 
     <div>
         <label for="family_code">Family Code</label>
-        <input type="text" id="family_code" name="family_code">
+        <input type="text" id="family_code" name="family_code" value="{{ request('family_code', $patient['family_code'] ?? '') }}">
     </div>
 
     <div>
         <label for="patient_id">Patient ID</label>
-        <input type="text" id="patient_id" name="patient_id">
+        <input type="text" id="patient_id" name="patient_id" value="{{ request('patient_id', $patient['patient_id'] ?? '') }}">
     </div>
 
     <div>
@@ -31,31 +31,32 @@
 <br>
 
 <table>
-
-    <tr>
-        <th>Doctor's Name</th>
-        <th>Doctor's Appointment</th>
-        <th>Caregiver's Name</th>
-        <th>Morning Medicine</th>
-        <th>Afternoon Medicine</th>
-        <th>Night Medicine</th>
-        <th>Breakfast</th>
-        <th>Lunch</th>
-        <th>Dinner</th>
-    </tr>
-
-    <tr>
-        <td>Not Assigned</td>
-        <td>None</td>
-        <td>Not Assigned</td>
-        <td>None</td>
-        <td>None</td>
-        <td>None</td>
-        <td>Not Recorded</td>
-        <td>Not Recorded</td>
-        <td>Not Recorded</td>
-    </tr>
-
+    <thead>
+        <tr>
+            <th>Doctor's Name</th>
+            <th>Doctor's Appointment</th>
+            <th>Caregiver's Name</th>
+            <th>Morning Medicine</th>
+            <th>Afternoon Medicine</th>
+            <th>Night Medicine</th>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Dinner</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ $patient['doctor_name'] ?: 'Not Assigned' }}</td>
+            <td>{{ $patient['appointment'] ?: 'None' }}</td>
+            <td>{{ $patient['caregiver_name'] ?: 'Not Assigned' }}</td>
+            <td>{{ $patient['morning_medicine'] ?: 'None' }}</td>
+            <td>{{ $patient['afternoon_medicine'] ?: 'None' }}</td>
+            <td>{{ $patient['night_medicine'] ?: 'None' }}</td>
+            <td>{{ $patient['breakfast'] ?: 'Not Recorded' }}</td>
+            <td>{{ $patient['lunch'] ?: 'Not Recorded' }}</td>
+            <td>{{ $patient['dinner'] ?: 'Not Recorded' }}</td>
+        </tr>
+    </tbody>
 </table>
 
 <p>
@@ -64,4 +65,3 @@
 </p>
 
 @endsection
-       

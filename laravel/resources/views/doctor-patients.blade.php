@@ -11,7 +11,7 @@
     }
 
     th {
-        background-color: #007bff;
+        background-color: #002997;
         color: white;
     }
 
@@ -93,3 +93,4 @@
     @endforeach
 
 </table>
+@endsection
