@@ -857,3 +857,106 @@ footer h2, footer h3 {
         width: 100%;
     }
 }
+
+.patients-table {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Family Home */
+
+.family-home-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 2rem auto 3.5rem;
+    padding: 2.25rem 2.5rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.family-home-heading {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #0f172a;
+}
+
+.family-home-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-size: 0.96rem;
+}
+
+.family-home-table th,
+.family-home-table td {
+    padding: 0.85rem 1rem;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+
+.family-home-table th {
+    background-color: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.family-home-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.family-home-message {
+    margin-top: 1rem;
+    color: #475569;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Caregiver Home */
+
+.caregiver-home-heading {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #0f172a;
+}
+
+.caregiver-home-message {
+    text-align: center;
+    color: #475569;
+    margin-bottom: 1.5rem;
+}
+
+.caregiver-home-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.caregiver-home-table th,
+.caregiver-home-table td {
+    padding: 0.85rem 1rem;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+
+.caregiver-home-table th {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.caregiver-home-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.caregiver-home-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}

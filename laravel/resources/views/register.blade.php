@@ -43,11 +43,6 @@
                 <label for="date_of_birth">Date of Birth</label>
                 <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" required>
             </div>
-
-            <div class="form-field">
-                <label for="family_code">Family Code (Patient Family Member)</label>
-                <input id="family_code" type="text" name="family_code" value="{{ old('family_code') }}">
-            </div>
         </div>
 
         <div class="form-section">
@@ -63,6 +58,11 @@
         </div>
 
         <div id="patient-fields" style="display: none;">
+            <div class="form-section">
+                <label for="family_code">Family Code (Patient Family Member)</label>
+                <input id="family_code" type="text" name="family_code" value="{{ old('family_code') }}">
+            </div>
+
             <div class="form-section">
                 <label for="relation_to_emergency_contact">Relation to Emergency Contact</label>
                 <input
