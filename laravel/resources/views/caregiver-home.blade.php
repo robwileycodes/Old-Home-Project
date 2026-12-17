@@ -2,40 +2,56 @@
 
 @section('content')
 
-<h1>Caregiver Home</h1>
+<h1 class="caregiver-home-heading">Caregiver Home</h1>
 
-<p>This page is accessed by the caregiver who logged in.</p>
 
-<form>
 
-<table border="1">
+<form class="register-form">
 
-    <tr>
-        <th>Name</th>
-        <th>Morning Medicine</th>
-        <th>Afternoon Medicine</th>
-        <th>Night Medicine</th>
-        <th>Breakfast</th>
-        <th>Lunch</th>
-        <th>Dinner</th>
-    </tr>
+    <table class="caregiver-home-table">
 
-    <tr>
-        <td>Patient Name</td>
-        <td><input type="checkbox"></td>
-        <td><input type="checkbox"></td>
-        <td><input type="checkbox"></td>
-        <td><input type="checkbox"></td>
-        <td><input type="checkbox"></td>
-        <td><input type="checkbox"></td>
-    </tr>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Morning Medicine</th>
+                <th>Afternoon Medicine</th>
+                <th>Night Medicine</th>
+                <th>Breakfast</th>
+                <th>Lunch</th>
+                <th>Dinner</th>
+            </tr>
+        </thead>
 
-</table>
+        <tbody>
+            <tr>
+                <td>
+    <select name="patient_id">
 
-<br>
+        <option value="">Select Patient</option>
 
-<button type="submit">OK</button>
-<button type="reset">Cancel</button>
+        @foreach ($patients as $patient)
+            <option value="{{ $patient->id }}">
+                {{ $patient->first_name }} {{ $patient->last_name }}
+            </option>
+        @endforeach
+
+    </select>
+</td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <div class="caregiver-home-actions">
+        <button type="submit">OK</button>
+        <button type="reset">Cancel</button>
+    </div>
 
 </form>
 

@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h1>Roster</h1>
+<h1 class="register-heading">Roster</h1>
 
 @if (session('success'))
     <div class="auth-alert auth-alert-success">
@@ -22,7 +22,7 @@
 
 @if (auth()->user()->role === 'admin' || auth()->user()->role === 'supervisor')
 
-    <h2>Create Daily Roster</h2>
+    <h2 class="register-heading">Create Daily Roster</h2>
 
     <form method="POST" action="{{ route('roster.store') }}" class="register-form">
         @csrf
@@ -58,11 +58,15 @@
 
 @else
 
-    <h2>Current Roster</h2>
+    <div class="approval-card">
 
-    <p>
-        Roster information will be displayed here when available.
-    </p>
+        <h2>Current Roster</h2>
+
+        <p>
+            Roster information will be displayed here when available.
+        </p>
+
+    </div>
 
 @endif
 
