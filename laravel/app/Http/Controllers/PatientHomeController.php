@@ -27,6 +27,12 @@ class PatientHomeController extends Controller
             ->orderBy('appointment_date')
             ->first();
 
+        $log = DB::table('patient_logs')
+            ->where('patient_id', $user->id)
+            ->whereDate('log_date', $selectedDate)
+            ->orderByDesc('id')
+            ->first();
+
         $patient = [
             'patient_id' => $user->id,
             'patient_name' => $patientName,
@@ -36,12 +42,12 @@ class PatientHomeController extends Controller
                 ? ($appointment->appointment_date . ' (' . ucfirst($appointment->status) . ')')
                 : 'None',
             'caregiver_name' => 'Not Assigned',
-            'morning_medicine' => 'None',
-            'afternoon_medicine' => 'None',
-            'night_medicine' => 'None',
-            'breakfast' => 'Not Recorded',
-            'lunch' => 'Not Recorded',
-            'dinner' => 'Not Recorded',
+            'morning_medicine' => $log && $log->morning_medicine ? 'Assigned / Given' : 'None',
+            'afternoon_medicine' => $log && $log->afternoon_medicine ? 'Assigned / Given' : 'None',
+            'night_medicine' => $log && $log->night_medicine ? 'Assigned / Given' : 'None',
+            'breakfast' => $log && $log->breakfast ? 'Completed' : 'Not Recorded',
+            'lunch' => $log && $log->lunch ? 'Completed' : 'Not Recorded',
+            'dinner' => $log && $log->dinner ? 'Completed' : 'Not Recorded',
         ];
 
         return view('patient_home', compact('patient'));
