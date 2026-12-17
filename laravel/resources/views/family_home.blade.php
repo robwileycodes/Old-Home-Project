@@ -43,7 +43,6 @@
 </form>
 
 <table class="patients-table">
-
     <thead>
         <tr>
             <th>Doctor's Name</th>
@@ -57,21 +56,19 @@
             <th>Dinner</th>
         </tr>
     </thead>
-
     <tbody>
         <tr>
-            <td>{{ $summary['doctor_name'] }}</td>
-            <td>{{ $summary['appointment'] }}</td>
-            <td>{{ $summary['caregiver_name'] }}</td>
-            <td>{{ $summary['morning_medicine'] }}</td>
-            <td>{{ $summary['afternoon_medicine'] }}</td>
-            <td>{{ $summary['night_medicine'] }}</td>
-            <td>{{ $summary['breakfast'] }}</td>
-            <td>{{ $summary['lunch'] }}</td>
-            <td>{{ $summary['dinner'] }}</td>
+            <td>{{ $patient['doctor_name'] ?: 'Not Assigned' }}</td>
+            <td>{{ $patient['appointment'] ?: 'None' }}</td>
+            <td>{{ $patient['caregiver_name'] ?: 'Not Assigned' }}</td>
+            <td>{{ $patient['morning_medicine'] ?: 'None' }}</td>
+            <td>{{ $patient['afternoon_medicine'] ?: 'None' }}</td>
+            <td>{{ $patient['night_medicine'] ?: 'None' }}</td>
+            <td>{{ $patient['breakfast'] ?: 'Not Recorded' }}</td>
+            <td>{{ $patient['lunch'] ?: 'Not Recorded' }}</td>
+            <td>{{ $patient['dinner'] ?: 'Not Recorded' }}</td>
         </tr>
     </tbody>
-
 </table>
 
 <p class="approval-empty">

@@ -53,7 +53,7 @@
                 <option value="doctor" {{ old('role') === 'doctor' ? 'selected' : '' }}>Doctor</option>
                 <option value="caregiver" {{ old('role') === 'caregiver' ? 'selected' : '' }}>Caregiver</option>
                 <option value="patient" {{ old('role') === 'patient' ? 'selected' : '' }}>Patient</option>
-                <option value="family" {{ old('role') === 'family' ? 'selected' : '' }}>Family Member</option>
+                <option value="family_member" {{ old('role') === 'family_member' ? 'selected' : '' }}>Family Member</option>
             </select>
         </div>
 

@@ -28,7 +28,7 @@
                     type="text"
                     name="search"
                     value="{{ request('search') }}"
-                    placeholder="Search by name, role, or ID"
+                    placeholder="Search by ID, name, role, or email"
                 >
             </div>
         </div>
@@ -47,10 +47,8 @@
                         <th>ID</th>
                         <th>Name</th>
                         <th>Role</th>
-                        <th>Salary</th>
-                        @if (auth()->user()?->role === 'admin')
-                            <th>Update Salary</th>
-                        @endif
+                        <th>Email</th>
+                        <th>Phone</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -59,23 +57,8 @@
                             <td>{{ $employee->id }}</td>
                             <td>{{ $employee->name }}</td>
                             <td>{{ $employee->role }}</td>
-                            <td>${{ number_format((float) $employee->salary, 2) }}</td>
-                            @if (auth()->user()?->role === 'admin')
-                                <td>
-                                    <form method="POST" action="{{ route('employees.salary.update', $employee->id) }}" class="approval-actions">
-                                        @csrf
-                                        <input
-                                            type="number"
-                                            step="0.01"
-                                            min="0"
-                                            name="salary"
-                                            value="{{ old('salary', $employee->salary) }}"
-                                            required
-                                        >
-                                        <button type="submit" class="btn-approve">Save</button>
-                                    </form>
-                                </td>
-                            @endif
+                            <td>{{ $employee->email }}</td>
+                            <td>{{ $employee->phone ?? 'N/A' }}</td>
                         </tr>
                     @empty
                         <tr>

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Employee;
+use App\Models\User;
 
 class EmployeeController extends Controller
 {
@@ -13,37 +13,23 @@ class EmployeeController extends Controller
             abort(403, 'Unauthorized');
         }
 
-        $search = $request->search;
+        $staffRoles = ['admin', 'supervisor', 'doctor', 'caregiver'];
+        $search = trim((string) $request->input('search', ''));
 
-        $employees = Employee::query()
-            ->when($search, function ($query) use ($search) {
-                $query->where('employee_id', 'like', "%{$search}%")
-                      ->orWhere('name', 'like', "%{$search}%")
-                      ->orWhere('role', 'like', "%{$search}%")
-                      ->orWhere('salary', 'like', "%{$search}%");
+        $employees = User::query()
+            ->whereIn('role', $staffRoles)
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery->where('id', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%")
+                        ->orWhere('first_name', 'like', "%{$search}%")
+                        ->orWhere('last_name', 'like', "%{$search}%")
+                        ->orWhere('role', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                });
             })
             ->get();
 
         return view('employee_list', compact('employees'));
-    }
-
-    public function updateSalary(Request $request, $id)
-    {
-        if ($request->user()?->role !== 'admin') {
-            abort(403, 'Unauthorized');
-        }
-
-        $request->validate([
-            'salary' => 'required|numeric|min:0'
-        ]);
-
-        $employee = Employee::findOrFail($id);
-
-        $employee->salary = $request->salary;
-
-        $employee->save();
-
-        return redirect()->back()
-            ->with('success', 'Salary updated successfully.');
     }
 }

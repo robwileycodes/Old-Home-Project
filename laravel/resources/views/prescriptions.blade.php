@@ -16,7 +16,7 @@
     }
 
     th {
-        background: #007bff;
+        background: #002997;
         color: white;
     }
 
@@ -110,3 +110,4 @@
 </p>
 
 @endif
+@endsection
