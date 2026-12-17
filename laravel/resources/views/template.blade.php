@@ -47,6 +47,7 @@
                     @endif
 
                     @if (auth()->user()->role === 'supervisor')
+                        <li><a href="{{ route('registration-approval.index') }}" class="role-supervisor">Registration Approval</a></li>
                         <li><a href="{{ route('patient-info.index') }}" class="role-supervisor">Additional Patient Info</a></li>
                         <li><a href="{{ route('appointments.index') }}" class="role-supervisor">Doctor's Appointment</a></li>
                         <li><a href="{{ route('patients.index') }}" class="role-supervisor">Patients</a></li>

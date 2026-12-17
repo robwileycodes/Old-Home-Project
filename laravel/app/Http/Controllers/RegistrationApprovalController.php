@@ -9,7 +9,7 @@ class RegistrationApprovalController extends Controller
 {
     private function authorizeAdmin(Request $request): void
     {
-        if ($request->user()?->role !== 'admin') {
+        if (!in_array($request->user()?->role, ['admin', 'supervisor'], true)) {
             abort(403, 'Unauthorized');
         }
     }
