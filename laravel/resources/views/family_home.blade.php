@@ -2,35 +2,47 @@
 
 @section('content')
 
-<h1>Family Member Home</h1>
+<h1 class="register-heading">Family Member Home</h1>
 
-<form method="GET">
+@if ($errors->any())
+    <div class="auth-alert auth-alert-error">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
-    <div>
-        <label for="family_date">Date</label>
-        <input type="date" id="family_date" name="date" value="{{ request('date', $patient['date'] ?? date('Y-m-d')) }}">
+<form method="GET" action="{{ route('family.home') }}" class="register-form">
+
+    <div class="form-row">
+
+        <div class="form-field">
+            <label for="family_date">Date</label>
+            <input type="date" id="family_date" name="date" value="{{ $filters['date'] ?? date('Y-m-d') }}" required>
+        </div>
+
+        <div class="form-field">
+            <label for="family_code">Family Code</label>
+            <input type="text" id="family_code" name="family_code" value="{{ $filters['family_code'] ?? '' }}" required>
+        </div>
+
+        <div class="form-field">
+            <label for="patient_id">Patient ID</label>
+            <input type="text" id="patient_id" name="patient_id" value="{{ $filters['patient_id'] ?? '' }}" required>
+        </div>
+
     </div>
 
-    <div>
-        <label for="family_code">Family Code</label>
-        <input type="text" id="family_code" name="family_code" value="{{ request('family_code', $patient['family_code'] ?? '') }}">
-    </div>
-
-    <div>
-        <label for="patient_id">Patient ID</label>
-        <input type="text" id="patient_id" name="patient_id" value="{{ request('patient_id', $patient['patient_id'] ?? '') }}">
-    </div>
-
-    <div>
+    <div class="form-actions">
         <button type="submit">OK</button>
-        <button type="reset">Cancel</button>
+        <a href="{{ route('family.home') }}" class="cancel-link">Cancel</a>
     </div>
 
 </form>
 
-<br>
-
-<table>
+<table class="patients-table">
     <thead>
         <tr>
             <th>Doctor's Name</th>
@@ -59,9 +71,8 @@
     </tbody>
 </table>
 
-<p>
-    Family members must enter a valid Family Code and Patient ID
-    to view patient information.
+<p class="approval-empty">
+    {{ $statusMessage }}
 </p>
 
 @endsection
