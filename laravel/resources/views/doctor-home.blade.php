@@ -20,3 +20,4 @@
         View Appointments
     </a>
 </div>
+@endsection

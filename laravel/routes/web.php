@@ -113,6 +113,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/roles', [RoleController::class, 'store'])
         ->name('roles.store');
 
+    Route::get('/caregiver/home', [CaregiverHomeController::class, 'index'])
+        ->name('caregiver.home');
+
+    Route::post('/caregiver/home', [CaregiverHomeController::class, 'store'])
+        ->name('caregiver.home.store');
+
     // Temporary role home pages
     Route::get('/doctor/home', function () {
         return view('doctor-home');
@@ -124,6 +130,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/patient/home', [PatientHomeController::class, 'index'])
     ->name('patient.home');
 
-Route::get('/family/home', [FamilyHomeController::class, 'index'])
+    Route::get('/family/home', [FamilyHomeController::class, 'index'])
     ->name('family.home');
 });
